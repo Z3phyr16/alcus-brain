@@ -1,0 +1,6 @@
+# Created by ALCUS: OS and editor junk stays out of the vault
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
