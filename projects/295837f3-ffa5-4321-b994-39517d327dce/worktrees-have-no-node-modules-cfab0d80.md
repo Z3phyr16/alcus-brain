@@ -6,7 +6,7 @@ scope: project
 projectId: 295837f3-ffa5-4321-b994-39517d327dce
 source: "plan:40faf63b-2d5c-4ab2-88d3-0d4da0a31920/activity-backend"
 createdAt: 2026-12-07T10:21:38.468Z
-updatedAt: 2026-12-08T16:18:53.698Z
+updatedAt: 2026-12-08T16:23:12.534Z
 ---
 Fresh ALCUS worktrees lack node_modules, so vitest/tsc fail with 'Cannot find package vitest'. A directory junction to the main checkout's node_modules makes them work; remember to remove it afterwards.
 
@@ -14,3 +14,8 @@ Fresh ALCUS worktrees lack node_modules, so vitest/tsc fail with 'Cannot find pa
 _2026-12-08_
 
 A fresh ALCUS worktree has no node_modules, so tsc, eslint and run-vitest-in-electron fail. A temporary junction (New-Item -ItemType Junction -Path node_modules -Target <main checkout>\node_modules) fixes it; remove it afterwards.
+
+---
+_2026-12-08_
+
+A fresh ALCUS worktree has no node_modules; a Windows junction to the main repo's node_modules (cmd //c mklink //J) lets tsc/vitest/electron-vite run. Remove it with cmd //c rmdir node_modules (removes only the link).
