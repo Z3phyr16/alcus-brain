@@ -6,7 +6,7 @@ scope: project
 projectId: 295837f3-ffa5-4321-b994-39517d327dce
 source: "plan:40faf63b-2d5c-4ab2-88d3-0d4da0a31920/activity-backend"
 createdAt: 2026-12-07T10:21:38.468Z
-updatedAt: 2026-12-13T17:42:08.964Z
+updatedAt: 2026-12-15T11:42:53.545Z
 ---
 Fresh ALCUS worktrees lack node_modules, so vitest/tsc fail with 'Cannot find package vitest'. A directory junction to the main checkout's node_modules makes them work; remember to remove it afterwards.
 
@@ -24,3 +24,8 @@ A fresh ALCUS worktree has no node_modules; a Windows junction to the main repo'
 _2026-12-13_
 
 A fresh ALCUS worktree lacks node_modules, so npm run typecheck fails with 'tsc is not recognized'. A junction to the main checkout's node_modules (New-Item -ItemType Junction) fixes it and is git-ignored.
+
+---
+_2026-12-15_
+
+A fresh worktree can't run tsc, eslint or vitest. Create a junction to the main checkout's node_modules with `cmd //c mklink //J node_modules <main>\node_modules`; it is gitignored.
