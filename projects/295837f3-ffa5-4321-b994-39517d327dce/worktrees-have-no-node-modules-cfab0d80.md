@@ -6,7 +6,7 @@ scope: project
 projectId: 295837f3-ffa5-4321-b994-39517d327dce
 source: "plan:40faf63b-2d5c-4ab2-88d3-0d4da0a31920/activity-backend"
 createdAt: 2026-12-07T10:21:38.468Z
-updatedAt: 2026-12-15T11:59:01.775Z
+updatedAt: 2026-12-21T08:32:54.819Z
 ---
 Fresh ALCUS worktrees lack node_modules, so vitest/tsc fail with 'Cannot find package vitest'. A directory junction to the main checkout's node_modules makes them work; remember to remove it afterwards.
 
@@ -39,3 +39,8 @@ Fresh ALCUS worktrees lack node_modules; tsc/eslint fail until you junction the 
 _2026-12-15_
 
 Fresh ALCUS worktrees lack node_modules, so npm run typecheck/eslint fail. Junction the main checkout's node_modules (cmd //c mklink //J node_modules <main>\node_modules), run checks, then remove it with cmd //c rmdir node_modules (removes only the link). Remove any stray node_modules/.cache that eslint created first.
+
+---
+_2026-12-21_
+
+Worktrees under AppData/alcus/worktrees lack node_modules; junction the main checkout's node_modules temporarily to run vitest/tsc/eslint, then remove the junction.
